@@ -1,0 +1,25 @@
+# Neovim appimage and extracted contents
+*.appimage
+squashfs-root/
+
+# Neovim swap/backup files
+*.swp
+*.swo
+*~
+*.un~
+.netrwhist
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor directories
+.vscode/
+.idea/
+
+# Runtime-generated theme file
+theme.txt
+
+# Patch conflict markers
+*.rej
+*.orig

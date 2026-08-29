@@ -1,0 +1,23 @@
+# =============================================================================
+# Only exclude backup / editor junk and runtime secrets.
+# Everything else is tracked so Nix flakes can see it without force-add.
+# =============================================================================
+
+# ---- Secrets / runtime state (copied from ~/.config, never commit) ---------
+/dotfiles/pulse/
+/dotfiles/mozilla/
+/dotfiles/go/
+
+# ---- Backup files -----------------------------------------------------------
+*.bak
+*.backup
+*.backup.*
+
+# ---- Editor droppings -------------------------------------------------------
+*.rej
+*.orig
+*~
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

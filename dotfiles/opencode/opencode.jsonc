@@ -1,0 +1,14 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "local": {
+      "options": { "baseURL": "http://100.125.103.116:11434/v1" },
+      "models": {
+        "qwen2.5:7b": { "name": "qwen2.5:7b" },
+        "qwen2.5:14b": { "name": "qwen2.5:14b" },
+        "llama3.2:latest": {},
+        "llama3.2:3b": {}
+      }
+    }
+  }
+}

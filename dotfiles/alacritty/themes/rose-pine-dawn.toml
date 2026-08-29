@@ -1,0 +1,24 @@
+# rose-pine-dawn-dusk
+[colors.primary]
+background = "#ece4da"
+foreground = "#575279"
+
+[colors.normal]
+black = "#e0d6cc"
+red = "#b4637a"
+green = "#907aa9"
+yellow = "#ea9d34"
+blue = "#286983"
+magenta = "#d7827e"
+cyan = "#56949f"
+white = "#575279"
+
+[colors.bright]
+black = "#f5ede6"
+red = "#b4637a"
+green = "#907aa9"
+yellow = "#f6c177"
+blue = "#286983"
+magenta = "#d7827e"
+cyan = "#56949f"
+white = "#797593"

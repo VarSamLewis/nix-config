@@ -1,0 +1,40 @@
+/* Kanagawa Dragon */
+* {
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 13px;
+  min-height: 0;
+}
+
+window#waybar {
+  background-color: #181616;
+  color: #c5c9c5;
+  border-bottom: 2px solid #8ba4b0;
+}
+
+#workspaces button {
+  padding: 0 10px;
+  color: #a6a69c;
+}
+
+#workspaces button.focused,
+#workspaces button.active {
+  color: #181616;
+  background-color: #8ba4b0;
+}
+
+#workspaces button.urgent {
+  background-color: #c4746e;
+  color: #181616;
+}
+
+#clock, #cpu, #memory, #battery, #network, #pulseaudio, #tray {
+  padding: 0 10px;
+  margin: 0 4px;
+}
+
+#clock { color: #c4b28a; }
+#cpu { color: #8a9a7b; }
+#memory { color: #a292a3; }
+#battery { color: #8ea4a2; }
+#network { color: #8ba4b0; }
+#pulseaudio { color: #b6927b; }

@@ -1,0 +1,41 @@
+/* Kanagawa Dragon */
+* {
+  font-family: "JetBrainsMono Nerd Font", monospace;
+}
+
+window {
+  margin: 0px;
+  border: 2px solid #8ba4b0;
+  background-color: #181616;
+  color: #c5c9c5;
+  border-radius: 10px;
+}
+
+#input {
+  margin: 10px;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  color: #c5c9c5;
+  background-color: #282727;
+}
+
+#inner-box, #outer-box {
+  margin: 10px;
+  border: none;
+  background-color: #181616;
+}
+
+#text {
+  margin: 6px;
+  color: #c5c9c5;
+}
+
+#entry:selected {
+  background-color: #8ba4b0;
+  border-radius: 6px;
+}
+
+#entry:selected #text {
+  color: #181616;
+}

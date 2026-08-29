@@ -1,0 +1,40 @@
+/* Rosé Pine Dawn Dusk */
+* {
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 13px;
+  min-height: 0;
+}
+
+window#waybar {
+  background-color: #ece4da;
+  color: #575279;
+  border-bottom: 2px solid #286983;
+}
+
+#workspaces button {
+  padding: 0 10px;
+  color: #797593;
+}
+
+#workspaces button.focused,
+#workspaces button.active {
+  color: #f5ede6;
+  background-color: #286983;
+}
+
+#workspaces button.urgent {
+  background-color: #b4637a;
+  color: #f5ede6;
+}
+
+#clock, #cpu, #memory, #battery, #network, #pulseaudio, #tray {
+  padding: 0 10px;
+  margin: 0 4px;
+}
+
+#clock { color: #ea9d34; }
+#cpu { color: #907aa9; }
+#memory { color: #d7827e; }
+#battery { color: #56949f; }
+#network { color: #286983; }
+#pulseaudio { color: #b4637a; }

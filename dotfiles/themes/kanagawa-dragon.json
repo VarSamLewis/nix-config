@@ -1,0 +1,20 @@
+{
+  "name": "Kanagawa Dragon",
+  "wallpaper": "/etc/nixos/dotfiles/wallpapers/kanagawa-dragon.jpg",
+  "colors": {
+    "bg": "#181616",
+    "bg_dark": "#12120f",
+    "bg_highlight": "#282727",
+    "fg": "#c5c9c5",
+    "fg_dark": "#a6a69c",
+    "fg_gutter": "#393836",
+    "blue": "#8ba4b0",
+    "cyan": "#8ea4a2",
+    "magenta": "#a292a3",
+    "orange": "#b6927b",
+    "yellow": "#c4b28a",
+    "green": "#8a9a7b",
+    "red": "#c4746e",
+    "white": "#c5c9c5"
+  }
+}

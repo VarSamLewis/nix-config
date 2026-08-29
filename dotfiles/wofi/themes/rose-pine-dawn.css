@@ -1,0 +1,41 @@
+/* Rosé Pine Dawn Dusk */
+* {
+  font-family: "JetBrainsMono Nerd Font", monospace;
+}
+
+window {
+  margin: 0px;
+  border: 2px solid #286983;
+  background-color: #ece4da;
+  color: #575279;
+  border-radius: 10px;
+}
+
+#input {
+  margin: 10px;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  color: #575279;
+  background-color: #e0d6cc;
+}
+
+#inner-box, #outer-box {
+  margin: 10px;
+  border: none;
+  background-color: #ece4da;
+}
+
+#text {
+  margin: 6px;
+  color: #575279;
+}
+
+#entry:selected {
+  background-color: #286983;
+  border-radius: 6px;
+}
+
+#entry:selected #text {
+  color: #f5ede6;
+}
