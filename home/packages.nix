@@ -9,6 +9,12 @@
 {
   home.packages = with pkgs; [
 
+    # ---------------------------- Window manager (Wayland) ----------------------------
+    # Upstream Hyprland flake package. Also enabled at NixOS system level in
+    # system/desktop.nix; listing it here lets standalone home-manager on
+    # non-NixOS hosts (e.g. Arch) install it through Nix too. Additive on NixOS.
+    inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.default
+
     # ---------------------------- Terminals ----------------------------
     kitty         # GPU-accelerated terminal emulator.
     alacritty     # Another fast GPU terminal emulator.
