@@ -10,5 +10,4 @@
   # Bluetooth stack and GUI manager.
   hardware.bluetooth.enable = true;      # Enable the Bluetooth stack.
   hardware.bluetooth.powerOnBoot = true; # Turn Bluetooth on automatically.
-  services.blueman.enable = true;        # Bluetooth applet and manager GUI.
 }

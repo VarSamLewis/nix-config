@@ -32,18 +32,26 @@
       zed = "zeditor";
     };
 
-    # Commands run for every interactive Zsh shell.
+    # Commands run for every interactive Zsh shell, after home-manager has
+    # set up its shell integration for starship and zoxide below.
     initContent = ''
-      eval "$(starship init zsh)"
-      eval "$(zoxide init zsh)"
     '';
   };
+
+  # Declarative starship prompt and zoxide init. Home-manager wires these into
+  # zsh correctly (via its own integration hooks), so no manual eval is needed.
+  programs.starship.enable = true;
+  programs.zoxide.enable = true;
 
   # Extra directories prepended to PATH for the user session.
   home.sessionPath = [ "$HOME/.opencode/bin" "$HOME/.local/bin" ];
 
-  # Enable the home-manager command-line tool in the user environment.
-  programs.home-manager.enable = true;
+  # Provide the `home-manager` CLI in the user profile. programs.home-manager.enable
+  # does NOT expose the binary on PATH in this home-manager version (and its
+  # internally-added copy conflicts with pkgs.home-manager), so we install the
+  # nixpkgs CLI here instead. Activation for `nixos-rebuild` is handled by the
+  # home-manager NixOS module in flake.nix, independent of this option.
+  home.packages = [ pkgs.home-manager ];
 
   # Ensure standard XDG environment variables are set.
   xdg.enable = true;

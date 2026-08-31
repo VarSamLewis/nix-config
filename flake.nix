@@ -76,6 +76,20 @@
       # portable subset leaves `isDesktop` at its default (false).
       homeModules.default = ./home;
 
+      # Standalone home-manager configuration for the local user. Lets you run
+      # `home-manager switch --flake .#saml` to apply user config quickly,
+      # without a full `nixos-rebuild` (and without sudo). The NixOS-module
+      # version below also applies user config during `nixos-rebuild`, so this
+      # is a fast, sudo-less way to iterate on user-only changes.
+      homeConfigurations.${username} = home-manager.lib.homeManagerConfiguration {
+        pkgs = nixpkgs.legacyPackages.${system};
+        modules = [ ./home ];
+        extraSpecialArgs = {
+          inherit username inputs;
+          isDesktop = true;
+        };
+      };
+
       nixosConfigurations.${hostname} = nixpkgs.lib.nixosSystem {
         inherit system;
 
