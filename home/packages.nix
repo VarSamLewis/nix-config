@@ -4,9 +4,7 @@
 # These are personal applications, development tools and CLI utilities that
 # don't need to be available system-wide. They are only installed for the
 # user who imports this module.
-{ pkgs, inputs, ... }:
-
-{
+{ pkgs, inputs, ... }: {
   home.packages = with pkgs; [
 
     # ---------------------------- Window manager (Wayland) ----------------------------
@@ -83,8 +81,9 @@
     julia # Julia programming language.
     perf # Linux performance analysis.
     minikube
-    kubectl
     gh
+    google-cloud-sdk
+    terraform
 
     # ---------------------------- Neovim language support ----------------------------
     # Language servers
