@@ -81,7 +81,7 @@
     julia # Julia programming language.
     perf # Linux performance analysis.
     minikube
-    google-cloud-sdk
+    google-cloud-sdk # Google Cloud CLI (`gcloud`).
     terraform
 
     # ---------------------------- Neovim language support ----------------------------
