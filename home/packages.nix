@@ -81,7 +81,7 @@
     julia # Julia programming language.
     perf # Linux performance analysis.
     minikube
-    gh
+    gcloud
     google-cloud-sdk
     terraform
 
