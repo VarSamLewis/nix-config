@@ -38,7 +38,6 @@
     jq # Command-line JSON processor.
     tmux # Terminal multiplexer.
     xdg-utils # Open files/URLs with the default app (`xdg-open`).
-    azure-cli
 
     # ---------------------------- Development tools ----------------------------
     inputs.lore.packages.${pkgs.stdenv.hostPlatform.system}.default # Epic Games Lore VCS.
