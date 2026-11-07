@@ -11,7 +11,7 @@
     # Upstream Hyprland flake package. Also enabled at NixOS system level in
     # system/desktop.nix; listing it here lets standalone home-manager on
     # non-NixOS hosts (e.g. Arch) install it through Nix too. Additive on NixOS.
-    inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland-unwrapped
 
     # ---------------------------- Terminals ----------------------------
     kitty # GPU-accelerated terminal emulator.
@@ -53,7 +53,7 @@
     go # Go compiler.
     gopls # Go language server.
     pyright # Python language server.
-    opencode # AI coding agent.
+    inputs.opencode.packages.${pkgs.stdenv.hostPlatform.system}.default # AI coding agent.
     gcc # g++, libstdc++.
     clang-tools # clangd, clang-format, clang-tidy, clang++.
     cmake # Build system generator.
@@ -66,21 +66,10 @@
     terraform # Infrastructure-as-code tool.
     visidata # Terminal spreadsheet/data explorer.
     kdePackages.dolphin # File manager.
-    elmPackages.elm # Elm compiler.
-    elmPackages.elm-format # Elm code formatter.
-    elmPackages.elm-test # Elm test runner.
-    elmPackages.elm-review # Elm linter.
-    elmPackages.elm-language-server # Elm LSP.
-    ocaml # OCaml compiler.
-    opam # OCaml package manager.
-    ocamlPackages.dune_3 # OCaml build system.
-    ocamlPackages.findlib # OCaml library manager.
-    ocamlPackages.ocamlformat # OCaml code formatter.
-    ocamlPackages.ocaml-lsp # OCaml language server.
-    julia # Julia programming language.
     perf # Linux performance analysis.
     minikube
     google-cloud-sdk # Google Cloud CLI (`gcloud`).
+    azure-cli
     terraform
 
     # ---------------------------- Neovim language support ----------------------------

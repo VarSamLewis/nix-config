@@ -11,8 +11,8 @@
   # upstream releases.
   programs.hyprland = {
     enable = true;
-    package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
-    xwayland.enable = true;  # Compatibility for X11-only applications.
+    package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland-unwrapped;
+    xwayland.enable = true; # Compatibility for X11-only applications.
   };
 
   # Minimal display manager. tuigreet provides a text-based login screen that
@@ -42,23 +42,26 @@
   xdg.portal = {
     enable = true;
     extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
-    config.hyprland.default = [ "hyprland" "gtk" ];
+    config.hyprland.default = [
+      "hyprland"
+      "gtk"
+    ];
   };
 
   # Wayland desktop session tools. These are installed system-wide because
   # they are tied to the compositor session and need to be available before
   # user login (e.g. for greetd) or interact with system-level services.
   environment.systemPackages = with pkgs; [
-    grim          # Screenshot utility.
-    slurp         # Screen region selector; often piped into grim.
-    wf-recorder   # Wayland screen recorder.
-    wofi          # Application launcher for Wayland.
-    wtype         # Wayland virtual keyboard (used for PgUp/PgDown scroll emulation).
-    waybar        # Status bar for Wayland compositors.
-    hyprpaper     # Wallpaper daemon for Hyprland.
-    mako          # Lightweight Wayland notification daemon.
-    wl-clipboard  # Wayland copy/paste utilities (`wl-copy`, `wl-paste`).
-    cliphist      # Clipboard history store / backend for the picker.
+    grim # Screenshot utility.
+    slurp # Screen region selector; often piped into grim.
+    wf-recorder # Wayland screen recorder.
+    wofi # Application launcher for Wayland.
+    wtype # Wayland virtual keyboard (used for PgUp/PgDown scroll emulation).
+    waybar # Status bar for Wayland compositors.
+    hyprpaper # Wallpaper daemon for Hyprland.
+    mako # Lightweight Wayland notification daemon.
+    wl-clipboard # Wayland copy/paste utilities (`wl-copy`, `wl-paste`).
+    cliphist # Clipboard history store / backend for the picker.
   ];
 
   # Install the chosen nerd font system-wide for terminals and status bars.

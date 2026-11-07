@@ -52,6 +52,10 @@
       url = "github:Based-A/lore-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Use OpenCode's upstream flake so its releases can advance independently
+    # of the NixOS package set and system-wide upgrades.
+    opencode.url = "github:anomalyco/opencode";
   };
 
   # ===========================================================================
