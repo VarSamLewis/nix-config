@@ -69,9 +69,11 @@
     perf # Linux performance analysis.
     minikube
     google-cloud-sdk # Google Cloud CLI (`gcloud`).
-    azure-cli
+    # azure-cli removed: depends on python3.14-fabric, which is marked broken
+    # in this nixpkgs revision (eval error: "package 'python3.14-fabric' is
+    # broken"). Re-add once the pin updates past it, or use `az` via
+    # https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-linux.
     gh
-    terraform
 
     # ---------------------------- Neovim language support ----------------------------
     # Language servers
