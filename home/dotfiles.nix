@@ -10,6 +10,12 @@
 {
   imports = lib.optional isDesktop ./dotfiles-desktop.nix;
 
+  # Deploy every skill under dotfiles/opencode/skills/<id>/SKILL.md to
+  # ~/.config/opencode/skills (OpenCode's global skill scope). New skills are
+  # picked up automatically by dropping a directory here — no edit needed.
+  # Deploy every skill under dotfiles/opencode/skills/<id>/SKILL.md to
+  # ~/.config/opencode/skills (OpenCode's global skill scope). New skills are
+  # picked up automatically by dropping a directory here — no edit needed.
   xdg.configFile = {
     "alacritty/alacritty.toml".source = ../dotfiles/alacritty/alacritty.toml;
     "alacritty/themes/tokyo-night.toml".source = ../dotfiles/alacritty/themes/tokyo-night.toml;
@@ -38,5 +44,11 @@
     "tmux/themes/kanagawa-dragon.conf".source = ../dotfiles/tmux/themes/kanagawa-dragon.conf;
     "tmux/themes/gruvbox.conf".source = ../dotfiles/tmux/themes/gruvbox.conf;
     "tmux/themes/rose-pine-dawn.conf".source = ../dotfiles/tmux/themes/rose-pine-dawn.conf;
-  };
+  } // lib.mapAttrs'
+    (name: _: {
+      name = "opencode/skills/${name}/SKILL.md";
+      value.source = ../dotfiles/opencode/skills/${name}/SKILL.md;
+    })
+    (lib.filterAttrs (_: type: type == "directory")
+      (builtins.readDir ../dotfiles/opencode/skills));
 }

@@ -70,6 +70,7 @@
     minikube
     google-cloud-sdk # Google Cloud CLI (`gcloud`).
     azure-cli
+    gh
     terraform
 
     # ---------------------------- Neovim language support ----------------------------
