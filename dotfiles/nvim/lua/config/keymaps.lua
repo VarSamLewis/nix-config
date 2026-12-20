@@ -1,7 +1,7 @@
 local map = vim.keymap.set
 
 -- File tree
-map("n", "<leader>fe", ":Neotree toggle<CR>", { desc = "Toggle file tree" })
+map("n", "<leader>fe", ":Neotree toggle position=current<CR>", { desc = "Toggle full-window file tree" })
 
 -- Oil file explorer
 map("n", "<leader>e", function()

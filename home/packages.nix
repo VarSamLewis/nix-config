@@ -74,6 +74,7 @@
     # broken"). Re-add once the pin updates past it, or use `az` via
     # https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-linux.
     gh
+    btop
 
     # ---------------------------- Neovim language support ----------------------------
     # Language servers
