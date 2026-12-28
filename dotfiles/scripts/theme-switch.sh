@@ -54,11 +54,23 @@ CYAN=$(jq_color cyan)
 hyprctl keyword general:col.active_border "rgba(${BLUE:1}ee) rgba(${RED:1}ee) 45deg" >/dev/null 2>&1 || true
 hyprctl keyword general:col.inactive_border "rgba(${FG:1}44)" >/dev/null 2>&1 || true
 
-# Apply wallpaper
+# Apply wallpaper. At login hyprpaper starts in parallel with this script, so
+# retry until its IPC socket and monitor are ready (up to five seconds).
 WALLPAPER=$(jq -r '.wallpaper' "${THEME_JSON}")
 if [[ -f "${WALLPAPER}" ]]; then
-  hyprctl hyprpaper preload "${WALLPAPER}" >/dev/null 2>&1 || true
-  hyprctl hyprpaper wallpaper ",${WALLPAPER}" >/dev/null 2>&1 || true
+  wallpaper_applied=false
+  for ((attempt = 0; attempt < 25; attempt++)); do
+    if hyprctl hyprpaper wallpaper ",${WALLPAPER}" >/dev/null 2>&1; then
+      wallpaper_applied=true
+      break
+    fi
+    sleep 0.2
+  done
+  if [[ "${wallpaper_applied}" != true ]]; then
+    echo "Could not apply wallpaper: hyprpaper did not become ready" >&2
+  fi
+else
+  echo "Wallpaper not found: ${WALLPAPER}" >&2
 fi
 
 # Remove Home Manager symlinks before copying, otherwise cp fails because

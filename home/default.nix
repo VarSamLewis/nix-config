@@ -22,11 +22,6 @@
   home.homeDirectory = "/home/${username}";
   home.stateVersion = "26.05";
 
-  # Allow unfree packages (e.g. obsidian). Required for the standalone
-  # `home-manager switch --flake .#saml` path, which does not import the
-  # NixOS system modules (system/nix.nix sets this for nixos-rebuild).
-  nixpkgs.config.allowUnfree = true;
-
   # Ensure lazy-lock.json is a regular writable file so Lazy.nvim can update
   # it at runtime. Home Manager deploys it as a symlink into the Nix store,
   # which Lazy cannot overwrite.

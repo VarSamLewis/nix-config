@@ -87,7 +87,12 @@
       # is a fast, sudo-less way to iterate on user-only changes.
       homeConfigurations.${username} = home-manager.lib.homeManagerConfiguration {
         pkgs = nixpkgs.legacyPackages.${system};
-        modules = [ ./home ];
+        modules = [
+          ./home
+          # NixOS supplies this through its shared package set; standalone
+          # Home Manager needs its own unfree-package setting.
+          { nixpkgs.config.allowUnfree = true; }
+        ];
         extraSpecialArgs = {
           inherit username inputs;
           isDesktop = true;

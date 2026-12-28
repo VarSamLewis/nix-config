@@ -40,7 +40,11 @@
     xdg-utils # Open files/URLs with the default app (`xdg-open`).
 
     # ---------------------------- Development tools ----------------------------
-    inputs.lore.packages.${pkgs.stdenv.hostPlatform.system}.default # Epic Games Lore VCS.
+    # Lore's zstd-sys dependency needs pkg-config and system zstd at build time.
+    (inputs.lore.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
+      nativeBuildInputs = (old.nativeBuildInputs or []) ++ [ pkg-config ];
+      buildInputs = (old.buildInputs or []) ++ [ zstd ];
+    })) # Epic Games Lore VCS.
     wget # Download files over HTTP/FTP.
     curl # Transfer data and test APIs.
     python3 # Python interpreter.
